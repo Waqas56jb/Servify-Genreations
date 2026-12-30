@@ -1,0 +1,17 @@
+.auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.auth__visual { position: relative; margin: 1rem; border-radius: var(--r-xl); overflow: hidden; background: var(--orange); }
+.auth__visual img { width: 100%; height: 100%; object-fit: cover; }
+.auth__quote { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; padding: 1.5rem; border-radius: var(--r-lg); background: rgba(27, 26, 25, 0.78); color: #fff; backdrop-filter: blur(10px); display: grid; gap: 0.6rem; }
+.auth__quote svg { color: var(--orange-300); }
+.auth__quote p { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+.auth__quote span { color: rgba(255, 255, 255, 0.65); font-size: 0.9rem; }
+.auth__panel { width: min(480px, 100% - 2.5rem); margin: auto; padding: 3rem 0; display: grid; gap: 1.1rem; }
+.auth__panel h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin-top: 1rem; }
+.auth__form { display: grid; gap: 1rem; }
+.auth__switch { text-align: center; }
+.auth__home { justify-self: center; font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth__visual { display: none; }
+}

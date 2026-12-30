@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search, SearchX, SlidersHorizontal, Sparkles } from 'lucide-react'
-import { categories, categoryByKey, providers } from '../data/providers.js'
+import { categories, categoryByKey, listedProviders } from '../data/providers.js'
 import { img } from '../utils/format.js'
 import { openAssistant } from '../utils/assistant.js'
 import ProviderCard from '../components/provider/ProviderCard.jsx'
@@ -9,7 +9,7 @@ import FilterPanel, { defaultFilters } from '../components/provider/FilterPanel.
 import { EmptyState } from '../components/ui/index.jsx'
 
 const sorts = {
-  recommended: (a, b) => b.rating * 20 + Math.log(b.reviewsCount) * 3 - (b.distanceKm ?? 0) - (a.rating * 20 + Math.log(a.reviewsCount) * 3 - (a.distanceKm ?? 0)),
+  recommended: (a, b) => b.rating * 20 + Math.log(1 + b.reviewsCount) * 3 - (b.distanceKm ?? 0) - (a.rating * 20 + Math.log(1 + a.reviewsCount) * 3 - (a.distanceKm ?? 0)),
   rating: (a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount,
   nearest: (a, b) => (a.distanceKm ?? 0) - (b.distanceKm ?? 0),
   priceLow: (a, b) => a.price - b.price,
@@ -42,7 +42,7 @@ export default function Explore({ category: fixed }) {
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase()
-    return providers
+    return listedProviders()
       .filter((p) => category === 'all' || p.category === category)
       .filter((p) => !term || [p.name, p.specialty, p.title, p.area, ...p.tags].join(' ').toLowerCase().includes(term))
       .filter((p) => !filters.specialties.length || filters.specialties.includes(p.specialty))

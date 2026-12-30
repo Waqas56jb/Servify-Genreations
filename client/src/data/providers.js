@@ -63,3 +63,19 @@ export const providers = [
 export const getProvider = (id) => providers.find((p) => p.id === id)
 
 export const priceLabel = (p) => `/${categoryByKey[p.category].priceUnit}`
+
+// ---- Registry for profiles created in the provider portal ----
+// Approved self-made profiles are added here so every page (explore, profile, chat, AI) sees them.
+export const upsertProvider = (profile) => {
+  const i = providers.findIndex((p) => p.id === profile.id)
+  if (i === -1) providers.unshift(profile)
+  else providers[i] = profile
+}
+
+export const removeProvider = (id) => {
+  const i = providers.findIndex((p) => p.id === id)
+  if (i !== -1) providers.splice(i, 1)
+}
+
+// Providers shown in public listings (paused profiles stay reachable from old chats only).
+export const listedProviders = () => providers.filter((p) => !p.hidden)

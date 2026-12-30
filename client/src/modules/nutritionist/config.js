@@ -23,4 +23,19 @@ export const nutritionistConfig = {
     { name: 'Follow-up & plan update', mult: 0.6, duration: '20 min' },
     { name: '3-month coaching (weekly check-ins)', mult: 6, duration: '12 weeks' },
   ],
+  portal: {
+    priceLabel: 'Consultation fee',
+    titlePlaceholder: 'e.g. Clinical Dietitian',
+    licenceLabel: 'Registration number',
+    educationLabel: 'Education & certifications',
+    educationHint: 'Add your nutrition degrees and dietitian certifications.',
+    showRadius: false,
+    credentials: [
+      { key: 'cnic', label: 'CNIC (front & back)' },
+      { key: 'degree', label: 'Nutrition / dietetics degree' },
+      { key: 'cert', label: 'Dietitian certification', optional: true },
+      { key: 'selfie', label: 'Selfie holding your CNIC' },
+    ],
+    demoRequest: 'My father (70) has type 2 diabetes and high cholesterol. Can you make a diet plan he can follow with normal desi food?',
+  },
 }

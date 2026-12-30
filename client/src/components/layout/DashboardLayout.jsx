@@ -1,5 +1,5 @@
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Bookmark, ClipboardList, LayoutGrid, LogOut, MessageCircle, Search, Settings, Wallet } from 'lucide-react'
+import { ArrowLeftRight, Bookmark, ClipboardList, LayoutGrid, LogOut, MessageCircle, Search, Settings, Wallet } from 'lucide-react'
 import { useApp } from '../../context/AppContext.jsx'
 import { Avatar, Logo } from '../ui/index.jsx'
 
@@ -13,7 +13,7 @@ const links = [
 ]
 
 export default function DashboardLayout() {
-  const { user, conversations, orders, signOut, signedIn } = useApp()
+  const { user, conversations, orders, signOut, signedIn, pro } = useApp()
   const { pathname } = useLocation()
   if (!signedIn) return <Navigate to="/login" replace />
   const pendingOffers = conversations.filter((c) => c.messages.at(-1)?.type === 'offer' && c.messages.at(-1)?.status === 'pending').length
@@ -37,6 +37,10 @@ export default function DashboardLayout() {
             </NavLink>
           ))}
         </nav>
+        <Link to={pro ? '/pro' : '/pro/join'} className="mode-switch">
+          <ArrowLeftRight size={18} />
+          <span><small>Hiring mode</small>Switch to provider</span>
+        </Link>
         <div className="dash__me">
           <Avatar id={user.image} name={user.name} size={40} />
           <div>

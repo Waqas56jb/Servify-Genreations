@@ -36,6 +36,7 @@ export function Stars({ value, size = 16 }) {
 }
 
 export function Rating({ value, count }) {
+  if (count === 0) return <span className="rating rating--new">New</span>
   return (
     <span className="rating">
       <Star size={16} className="stars__on" />

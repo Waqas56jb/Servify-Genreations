@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CalendarClock, ClipboardList, Heart, MessageCircle, Sparkles, Wallet } from 'lucide-react'
 import { useApp } from '../../context/AppContext.jsx'
-import { getProvider, providers } from '../../data/providers.js'
+import { getProvider, listedProviders } from '../../data/providers.js'
 import { formatDateTime, greeting, img, money, timeAgo } from '../../utils/format.js'
 import { openAssistant } from '../../utils/assistant.js'
 import OrderRow from '../../components/orders/OrderRow.jsx'
@@ -18,7 +18,7 @@ export default function Overview() {
   const spent = paid.reduce((s, o) => s + o.amount, 0)
   const needsReview = orders.filter((o) => o.status === 'completed')
   const recentChats = [...conversations].sort((a, b) => new Date(b.messages.at(-1).ts) - new Date(a.messages.at(-1).ts)).slice(0, 3)
-  const recommended = providers.filter((p) => p.elderlyCare && !saved.includes(p.id)).slice(0, 3)
+  const recommended = listedProviders().filter((p) => p.elderlyCare && !saved.includes(p.id)).slice(0, 3)
   const nextPro = next && getProvider(next.providerId)
 
   return (

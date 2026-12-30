@@ -23,7 +23,7 @@ export default function Footer() {
           <Link to="/dashboard">Dashboard</Link>
           <Link to="/dashboard/orders">My orders</Link>
           <Link to="/dashboard/messages">Messages</Link>
-          <Link to="/login">Join as a provider</Link>
+          <Link to="/pro/join">Join as a provider</Link>
         </div>
         <div>
           <h4>Contact</h4>

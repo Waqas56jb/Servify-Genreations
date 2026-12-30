@@ -4,7 +4,7 @@ import {
   ArrowUpRight, BadgeCheck, Banknote, HandCoins, HeartHandshake, Lock, MessageCircle, PhoneCall,
   Search, ShieldCheck, Sparkles, Star, Type, Users,
 } from 'lucide-react'
-import { categories, providers } from '../data/providers.js'
+import { categories, listedProviders } from '../data/providers.js'
 import { img } from '../utils/format.js'
 import { openAssistant } from '../utils/assistant.js'
 import ProviderCard from '../components/provider/ProviderCard.jsx'
@@ -43,7 +43,7 @@ export default function Home() {
     navigate(`/explore?cat=${cat}${q ? `&q=${encodeURIComponent(q)}` : ''}`)
   }
 
-  const top = [...providers].sort((a, b) => b.rating * 100 + b.reviewsCount / 10 - (a.rating * 100 + a.reviewsCount / 10)).slice(0, 8)
+  const top = listedProviders().sort((a, b) => b.rating * 100 + b.reviewsCount / 10 - (a.rating * 100 + a.reviewsCount / 10)).slice(0, 8)
 
   return (
     <>
@@ -139,7 +139,7 @@ export default function Home() {
           {categories.map((c) => (
             <Link key={c.key} to={c.path} className={`cat cat--${catStyle[c.key]}`}>
               <div className="cat__text">
-                <span className="tag tag--glass">{providers.filter((p) => p.category === c.key).length} verified pros</span>
+                <span className="tag tag--glass">{listedProviders().filter((p) => p.category === c.key).length} verified pros</span>
                 <h3>{c.label}</h3>
                 <p>{c.tagline}</p>
                 <span className="cat__go">Explore <ArrowUpRight size={18} /></span>
@@ -274,7 +274,7 @@ export default function Home() {
             <p>Create a strong profile, set your own fee and get hired by families near you.</p>
           </div>
           <div className="cta__btns">
-            <PillButton to="/login?role=provider" variant="light">Join as a provider</PillButton>
+            <PillButton to="/pro/join" variant="light">Join as a provider</PillButton>
             <Link to="/explore" className="btn btn--outline-light">Find a professional</Link>
           </div>
         </div>

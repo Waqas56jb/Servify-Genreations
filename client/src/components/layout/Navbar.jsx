@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, MessageCircle, X } from 'lucide-react'
+import { Briefcase, Menu, MessageCircle, X } from 'lucide-react'
 import { useApp } from '../../context/AppContext.jsx'
 import { categories } from '../../data/providers.js'
 import { Avatar, Logo } from '../ui/index.jsx'
 
 export default function Navbar() {
-  const { user, signedIn } = useApp()
+  const { user, signedIn, pro } = useApp()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
@@ -30,6 +30,7 @@ export default function Navbar() {
             <NavLink key={c.key} to={c.path}>{c.label}</NavLink>
           ))}
           <NavLink to="/explore">Explore all</NavLink>
+          <NavLink to={pro ? '/pro' : '/pro/join'} className="nav__pro"><Briefcase size={17} /> For providers</NavLink>
           <div className="nav__mobile-extra">
             {signedIn ? (
               <Link to="/dashboard" className="btn btn--dark">My dashboard</Link>

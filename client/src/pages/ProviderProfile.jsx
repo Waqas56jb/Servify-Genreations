@@ -5,7 +5,7 @@ import {
   MapPin, MessageCircle, ShieldCheck, Star, Video,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext.jsx'
-import { categoryByKey, getProvider, providers } from '../data/providers.js'
+import { categoryByKey, getProvider, listedProviders } from '../data/providers.js'
 import { formatDate, img, money } from '../utils/format.js'
 import ProviderCard from '../components/provider/ProviderCard.jsx'
 import { EmptyState, Rating, Stars } from '../components/ui/index.jsx'
@@ -38,7 +38,7 @@ function ProviderProfile() {
 
   const cfg = categoryByKey[p.category]
   const isSaved = saved.includes(p.id)
-  const similar = providers.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4)
+  const similar = listedProviders().filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4)
 
   const pickService = (s) => {
     setService(s.name)
@@ -76,7 +76,7 @@ function ProviderProfile() {
                 {p.online ? `${p.area} · consults online` : `${p.area} · ${p.distanceKm} km away`}
               </p>
               <div className="profile__stats">
-                <div><strong><Star size={18} className="stars__on" /> {p.rating}</strong><span>{p.reviewsCount} reviews</span></div>
+                <div><strong><Star size={18} className="stars__on" /> {p.reviewsCount ? p.rating : 'New'}</strong><span>{p.reviewsCount} reviews</span></div>
                 <div><strong>{p.jobs.toLocaleString()}</strong><span>jobs done</span></div>
                 <div><strong>{p.experience} yrs</strong><span>experience</span></div>
                 <div><strong>{p.responseTime}</strong><span>response</span></div>
@@ -156,7 +156,8 @@ function ProviderProfile() {
               <h2>Reviews</h2>
               <Rating value={p.rating} count={p.reviewsCount} />
             </div>
-            <div className="bars">
+            {p.reviewsCount === 0 && <p className="muted">No reviews yet — be the first to hire {p.name.split(' ')[0]}.</p>}
+            <div className="bars" hidden={p.reviewsCount === 0}>
               {[[5, 82], [4, 14], [3, 3], [2, 1], [1, 0]].map(([n, pct]) => (
                 <div key={n} className="bars__row">
                   <span>{n} ★</span>

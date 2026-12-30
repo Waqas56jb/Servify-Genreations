@@ -6,6 +6,7 @@ import { img } from '../utils/format.js'
 import { Logo } from '../components/ui/index.jsx'
 
 const providerRoles = ['Doctor', 'Home helper', 'Nutritionist']
+const roleKey = { Doctor: 'doctor', 'Home helper': 'worker', Nutritionist: 'nutritionist' }
 
 export default function Login() {
   const [params] = useSearchParams()
@@ -64,10 +65,15 @@ export default function Login() {
           <label className="field"><span>Password</span><input className="input" type="password" defaultValue="demo-password" required /></label>
 
           {role === 'provider' ? (
-            <div className="notice">
-              <ShieldCheck size={20} />
-              <p>The <strong>{providerRole}</strong> portal — profile, fees, KYC documents and orders — opens in the next release. Our team verifies every provider before their profile goes live.</p>
-            </div>
+            <>
+              <div className="notice notice--soft">
+                <ShieldCheck size={20} />
+                <p>Create your <strong>{providerRole}</strong> profile, set your fee and upload your documents. Our team verifies every provider before the profile goes live.</p>
+              </div>
+              <button type="button" className="btn btn--orange btn--block btn--lg" onClick={() => navigate(`/pro/join?role=${roleKey[providerRole]}`)}>
+                Continue as {providerRole.toLowerCase()}
+              </button>
+            </>
           ) : (
             <button className="btn btn--orange btn--block btn--lg">{mode === 'signin' ? 'Sign in' : 'Create account'}</button>
           )}

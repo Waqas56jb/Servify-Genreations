@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Bell, Check, LogOut, MessageSquare, RotateCcw, Type } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeftRight, Bell, Check, LogOut, MessageSquare, RotateCcw, Type } from 'lucide-react'
 import { useApp } from '../../context/AppContext.jsx'
 import { Avatar } from '../../components/ui/index.jsx'
 
 export default function Settings() {
-  const { user, settings, updateUser, updateSettings, resetDemo, signOut } = useApp()
+  const { user, settings, updateUser, updateSettings, resetDemo, signOut, pro } = useApp()
   const [form, setForm] = useState(user)
   const [savedMsg, setSavedMsg] = useState(false)
   const navigate = useNavigate()
@@ -65,6 +65,12 @@ export default function Settings() {
                 <input type="checkbox" className="switch" checked={settings[key]} onChange={(e) => updateSettings({ [key]: e.target.checked })} />
               </label>
             ))}
+          </div>
+
+          <div className="panel">
+            <h3>Provider account</h3>
+            <p className="muted">{pro ? 'Manage your profile, requests and earnings.' : 'Are you a doctor, home helper or nutritionist? Offer your services on Servify.'}</p>
+            <Link to={pro ? '/pro' : '/pro/join'} className="btn btn--outline"><ArrowLeftRight size={18} /> {pro ? 'Switch to provider mode' : 'Become a provider'}</Link>
           </div>
 
           <div className="panel">

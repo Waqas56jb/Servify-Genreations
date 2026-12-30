@@ -67,7 +67,7 @@
   .dash { grid-template-columns: 1fr; }
   .dash__side { display: none; }
   .dash__top { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 1rem; position: sticky; top: 0; z-index: 30; background: rgba(244, 239, 232, 0.92); backdrop-filter: blur(12px); }
-  .dash__main { padding-bottom: 96px; }
+  .dash__main { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
   .tabbar {
     display: flex; align-items: center; justify-content: space-around; position: fixed; z-index: 60;
     left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom));

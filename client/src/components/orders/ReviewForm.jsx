@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Star } from 'lucide-react'
 
-export default function ReviewForm({ onSubmit, name }) {
+export default function ReviewForm({ onSubmit, name, placeholder = "Share a few words to help other families…" }) {
   const [rating, setRating] = useState(5)
   const [hover, setHover] = useState(0)
   const [text, setText] = useState('')
@@ -16,7 +16,7 @@ export default function ReviewForm({ onSubmit, name }) {
           </button>
         ))}
       </div>
-      <textarea rows="3" value={text} onChange={(e) => setText(e.target.value)} placeholder="Share a few words to help other families…" />
+      <textarea rows="3" value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} />
       <button className="btn btn--orange btn--block">Submit review</button>
     </form>
   )

@@ -87,9 +87,15 @@ export default function OrderDetail() {
               </div>
               <div className="rev">
                 <span className="muted">{p.name.split(' ')[0]}’s review of you</span>
-                <Stars value={o.providerReview.rating} />
-                <p>“{o.providerReview.text}”</p>
-                <small className="muted">— {p.name}</small>
+                {o.providerReview ? (
+                  <>
+                    <Stars value={o.providerReview.rating} />
+                    <p>“{o.providerReview.text}”</p>
+                    <small className="muted">— {p.name}</small>
+                  </>
+                ) : (
+                  <p className="muted">Waiting for {p.name.split(' ')[0]} to review you.</p>
+                )}
               </div>
             </div>
           )}

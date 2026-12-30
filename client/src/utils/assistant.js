@@ -1,5 +1,5 @@
 // Rule-based matcher for the AI assistant demo. Will be replaced by an LLM call on the server.
-import { categoryByKey, providers } from '../data/providers.js'
+import { categoryByKey, listedProviders } from '../data/providers.js'
 
 const has = (q, words) => words.some((w) => q.includes(w))
 
@@ -31,7 +31,7 @@ export function askAssistant(input) {
   else if (has(q, ['doctor', 'dr', 'physician', 'specialist', 'checkup', 'check-up', 'fever', 'bp', 'pain', 'physio', 'heart', 'sugar']))
     category = 'doctor'
 
-  let list = providers.filter((p) => !category || p.category === category)
+  let list = listedProviders().filter((p) => !category || p.category === category)
 
   const specialties = Object.entries(specialtyWords)
     .filter(([s, words]) => has(q, words) && list.some((p) => p.specialty === s))
@@ -53,7 +53,7 @@ export function askAssistant(input) {
     list.sort((a, b) => b.reviewsCount - a.reviewsCount)
     reason = 'most popular'
   } else {
-    const score = (p) => p.rating * 20 + Math.log(p.reviewsCount) * 3 - (p.distanceKm ?? 0)
+    const score = (p) => p.rating * 20 + Math.log(1 + p.reviewsCount) * 3 - (p.distanceKm ?? 0)
     list.sort((a, b) => score(b) - score(a))
     if (has(q, ['best', 'top', 'rated', 'good'])) reason = 'highest rated with strong reviews'
   }

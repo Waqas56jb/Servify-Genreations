@@ -25,4 +25,19 @@ export const doctorConfig = {
     { name: 'Follow-up visit', mult: 0.7, duration: '30 min' },
     { name: 'Monthly elderly care plan (4 visits)', mult: 3.4, duration: '4 visits' },
   ],
+  portal: {
+    priceLabel: 'Home visit fee',
+    titlePlaceholder: 'e.g. Consultant Cardiologist',
+    licenceLabel: 'PMDC registration number',
+    educationLabel: 'Education & qualifications',
+    educationHint: 'Add your degrees, fellowships and the institutes you studied at.',
+    showRadius: true,
+    credentials: [
+      { key: 'cnic', label: 'CNIC (front & back)' },
+      { key: 'licence', label: 'PMDC registration certificate' },
+      { key: 'degree', label: 'Medical degree (MBBS or equivalent)' },
+      { key: 'selfie', label: 'Selfie holding your CNIC' },
+    ],
+    demoRequest: 'Assalam o Alaikum Doctor, my mother is 74 and has had high BP for two days. Can you visit tomorrow morning?',
+  },
 }

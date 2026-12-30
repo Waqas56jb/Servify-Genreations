@@ -60,7 +60,7 @@ export default function ChatWindow({ convo }) {
       <div className="chat__body">
         {convo.messages.map((m) => (
           <MessageBubble
-            key={m.id} m={m} providerName={p.name}
+            key={m.id} m={m} viewer="client" otherName={p.name}
             onAccept={(id) => acceptOffer(convo.id, id)}
             onDecline={(id) => declineOffer(convo.id, id)}
           />

@@ -1,5 +1,10 @@
+// Accepts an Unsplash photo id, or a full URL / uploaded data URL (provider photos).
 export const img = (id, w = 800, h) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=80`
+  !id
+    ? ''
+    : /^(data:|https?:|blob:)/.test(id)
+      ? id
+      : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=80`
 
 export const money = (n) => `$${Number(n).toLocaleString('en-US')}`
 

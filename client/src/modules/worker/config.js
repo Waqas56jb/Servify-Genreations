@@ -23,4 +23,19 @@ export const workerConfig = {
     { name: 'Deep clean / full day (6 hours)', mult: 6, duration: '6 hrs' },
     { name: 'Weekly plan (5 visits × 3 hrs)', mult: 14, duration: '5 visits' },
   ],
+  portal: {
+    priceLabel: 'Hourly rate',
+    titlePlaceholder: 'e.g. Home Cleaning Expert',
+    licenceLabel: null,
+    educationLabel: 'Training & checks',
+    educationHint: 'Add any training, certificates or previous employers.',
+    showRadius: true,
+    credentials: [
+      { key: 'cnic', label: 'CNIC (front & back)' },
+      { key: 'police', label: 'Police character certificate' },
+      { key: 'selfie', label: 'Selfie holding your CNIC' },
+      { key: 'reference', label: 'Reference letter', optional: true },
+    ],
+    demoRequest: 'Hi! We need a full house clean (3 rooms, 2 bathrooms) this Saturday. My parents are elderly so please be careful.',
+  },
 }

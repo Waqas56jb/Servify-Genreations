@@ -52,6 +52,7 @@ export default function AIAssistant() {
 
   // Keep the chat screen clear on mobile.
   if (/^\/dashboard\/messages\/.+/.test(pathname) && !open) return null
+  if (pathname.startsWith('/pro')) return null // the assistant is for clients who are hiring
 
   return (
     <>
@@ -81,7 +82,7 @@ export default function AIAssistant() {
                   <img src={img(p.image, 120, 120)} alt="" />
                   <div>
                     <strong>{p.name}</strong>
-                    <span>{p.specialty} · ★ {p.rating} · {p.online ? 'Online' : `${p.distanceKm} km`}</span>
+                    <span>{p.specialty} · {p.reviewsCount ? `★ ${p.rating}` : "New"} · {p.online ? 'Online' : `${p.distanceKm} km`}</span>
                   </div>
                   <em>{money(p.price)}<small>{priceLabel(p)}</small></em>
                 </Link>

@@ -12,7 +12,13 @@ import { EmptyState, Rating, Stars } from '../components/ui/index.jsx'
 
 const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
-export default function ProviderProfile() {
+// Keyed by id so state (selected service, offer) resets when moving between profiles.
+export default function ProviderProfilePage() {
+  const { id } = useParams()
+  return <ProviderProfile key={id} />
+}
+
+function ProviderProfile() {
   const { id } = useParams()
   const p = getProvider(id)
   const navigate = useNavigate()

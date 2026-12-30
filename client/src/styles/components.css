@@ -205,3 +205,8 @@ textarea { resize: vertical; }
 .pcard__price strong { font-size: 1.35rem; font-weight: 800; }
 .pcard__price span { font-size: 0.85rem; }
 .pcard__actions { display: flex; gap: 0.4rem; }
+
+/* ---------- Crash screen ---------- */
+.crash { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 0.75rem; text-align: center; padding: 2rem; }
+.crash h1 { font-size: 2rem; margin-top: 0.5rem; }
+.crash__btns { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.75rem; }

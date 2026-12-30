@@ -26,7 +26,9 @@ export default function Explore({ category: fixed }) {
   const [filters, setFilters] = useState(defaultFilters)
   const [open, setOpen] = useState(false)
 
-  useEffect(() => setFilters((f) => ({ ...f, specialties: [] })), [category])
+  useEffect(() => {
+    setFilters((f) => ({ ...f, specialties: [] }))
+  }, [category])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }

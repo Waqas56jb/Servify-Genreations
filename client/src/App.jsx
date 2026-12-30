@@ -7,6 +7,7 @@ import { nutritionistConfig } from './modules/nutritionist/index.js'
 import MainLayout from './components/layout/MainLayout.jsx'
 import DashboardLayout from './components/layout/DashboardLayout.jsx'
 import AIAssistant from './components/assistant/AIAssistant.jsx'
+import ErrorBoundary from './components/layout/ErrorBoundary.jsx'
 import Home from './pages/Home.jsx'
 import Explore from './pages/Explore.jsx'
 import ProviderProfile from './pages/ProviderProfile.jsx'
@@ -22,17 +23,20 @@ import Settings from './pages/dashboard/Settings.jsx'
 
 const modules = [doctorConfig, workerConfig, nutritionistConfig]
 
-function ScrollToTop() {
+// Scrolls to top on page change and resets the error screen when the user navigates away.
+function PageShell({ children }) {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
-  return null
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>
 }
 
 export default function App() {
   return (
     <BrowserRouter>
       <AppProvider>
-        <ScrollToTop />
+        <PageShell>
         <Routes>
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
@@ -56,6 +60,7 @@ export default function App() {
           </Route>
         </Routes>
         <AIAssistant />
+        </PageShell>
       </AppProvider>
     </BrowserRouter>
   )

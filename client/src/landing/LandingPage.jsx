@@ -11,7 +11,7 @@ const steps = [
   { title: 'Relax', text: 'The job gets done. Pay when it is finished.' },
 ]
 
-function App() {
+function LandingPage() {
   return (
     <>
       <header className="nav">
@@ -74,4 +74,4 @@ function App() {
   )
 }
 
-export default App
+export default LandingPage
